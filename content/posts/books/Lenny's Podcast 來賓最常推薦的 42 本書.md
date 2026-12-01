@@ -15,7 +15,7 @@ cover:
   alt: Lenny's Podcast 來賓最常推薦的 42 本書繁體中文版對照圖，依推薦次數分層排列
   hiddenInList: false
 ---
-書單來源：Lenny Rachitsky 整理的「The 42 most recommended books on Lenny's Podcast」。本文沿用原圖的排序，依來賓提及次數由多到少分組，從 11 次到 4 次；同一組內的順序與原圖相同。每本標示繁體中文版書名、原文書名與作者。有繁體中文版者，書名連結至博客來；目前查無繁體中文版者，以英文書名呈現，括弧內為暫譯書名。
+書單來源：Lenny Rachitsky 整理的「[The 42 most recommended books on Lenny's Podcast](https://x.com/lennysan/status/2127506882172731486)」。本文沿用原圖的排序，依來賓提及次數由多到少分組，從 11 次到 4 次；同一組內的順序與原圖相同。每本標示繁體中文版書名、原文書名與作者。有繁體中文版者，書名連結至博客來；目前查無繁體中文版者，以英文書名呈現，括弧內為暫譯書名。
 
 ---
 
