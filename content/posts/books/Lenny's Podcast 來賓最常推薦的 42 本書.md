@@ -17,6 +17,11 @@ cover:
 ---
 書單來源：Lenny Rachitsky 整理的「[The 42 most recommended books on Lenny's Podcast](https://x.com/lennysan/status/2127506882172731486)」。本文沿用原圖的排序，依來賓提及次數由多到少分組，從 11 次到 4 次；同一組內的順序與原圖相同。每本標示繁體中文版書名、原文書名與作者。有繁體中文版者，書名連結至博客來；目前查無繁體中文版者，以英文書名呈現，括弧內為暫譯書名。
 
+{{< rawhtml >}}
+<blockquote class="twitter-tweet" data-lang="zh-tw" data-dnt="true"><a href="https://twitter.com/lennysan/status/2127506882172731486">Lenny Rachitsky：The 42 most recommended books on Lenny's Podcast</a></blockquote>
+<script async src="https://platform.twitter.com/widgets.js" charset="utf-8"></script>
+{{< /rawhtml >}}
+
 ---
 
 ## 11 位來賓推薦
