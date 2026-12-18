@@ -327,6 +327,35 @@ a:hover {
     color: #ffffff !important;
 }
 
+/* ── X follow button ── */
+.x-follow-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    background: #000000;
+    color: #ffffff !important;
+    border-radius: 50%;
+    text-decoration: none !important;
+    transition: background 0.15s ease;
+}
+
+.x-follow-btn:hover {
+    background: #333333;
+    color: #ffffff !important;
+}
+
+.dark .x-follow-btn {
+    background: #ffffff;
+    color: #000000 !important;
+}
+
+.dark .x-follow-btn:hover {
+    background: #dddddd;
+    color: #000000 !important;
+}
+
 /* ── RSS follow button ── */
 .rss-follow-btn {
     display: inline-flex;
