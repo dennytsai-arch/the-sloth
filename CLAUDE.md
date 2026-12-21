@@ -28,6 +28,8 @@ Deployment is fully automated: pushing to `main` triggers `.github/workflows/hug
 
 `git add -A` / `git add .` is never safe here — the working tree routinely holds Obsidian leftovers (see "Files to never commit"). Always stage specific paths. Plain `git status` shows Chinese filenames as octal escapes; use `git -c core.quotepath=false status` to get paths you can read and copy.
 
+Nearly every tracked file can show as modified with zero line changes: the files' mode flipped from `100644` to `100755` on disk (the repo has `core.fileMode = true`). These are mode-only, not real edits — never stage them. To see only genuine changes, use `git -c core.fileMode=false -c core.quotepath=false status`.
+
 ## Project structure
 
 - **`content/posts/`** — blog posts as Markdown files (Chinese filenames are fine); `Template.md` is the drafting template (`draft: true`), never published. Organized into subfolders by category: `content/posts/books/` (category `Book`), `content/posts/design/` (category `Design`), `content/posts/exhibitions/` (category `Exhibition`). Posts with category `Post` (the generic default) stay directly at the `content/posts/` root — no `post/` subfolder, since that would be redundant with the section name itself. When creating or moving a post, put it in the subfolder matching its `categories:` value (create the subfolder if it doesn't exist yet).
@@ -37,9 +39,9 @@ Deployment is fully automated: pushing to `main` triggers `.github/workflows/hug
 - **`static/images/`** — images served at `/images/`; this is where cover images live
 - **`static/images/books/`** — cover images for book-recommendation entries
 - **`static/icons/`** — SVG icons for the category nav items (Exhibition's icon is unused since it was removed from the nav menu, but the `Exhibition` category and its posts still work; `review.svg` is an unused leftover with no matching category)
-- **`layouts/partials/`** — overrides of PaperMod partials: `cover.html` and `home_info.html`; also `recommend-book.html` (post-page BOOKS section), `featured-posts.html` + `books-carousel.html` (home page sections), and `post_nav_links.html` (prev/next image cards)
+- **`layouts/partials/`** — overrides of PaperMod partials: `cover.html` and `home_info.html`; also `recommend-book.html` (post-page BOOKS section), `featured-posts.html` + `books-carousel.html` (home page sections), `book-card.html` (square-cover card shared by the home carousel and the Book category grid), and `post_nav_links.html` (prev/next image cards)
 - **`layouts/_default/single.html`** — full single-post layout override (not just a partial); adds category badge above title, strips Obsidian wikilinks from body at render time, and renders the tag-matched BOOKS section after the tags
-- **`layouts/_default/list.html`** — full list/home layout override; adds category badge to post cards
+- **`layouts/_default/list.html`** — full list/home layout override; adds category badge to post cards. The `Book` category term page is special-cased into a 4-across `book-card` grid paginated at 12 per page (to keep rows full); all other lists use the normal post cards
 - **`assets/css/extended/custom.css`** — all custom styling; PaperMod auto-merges this
 - **`themes/PaperMod/`** — git submodule; do not edit directly
 - **`design.md`** — Obsidian design note at the repo root; Hugo ignores it (not inside `content/`) and it is gitignored
@@ -73,7 +75,7 @@ URLs come from `/posts/:slug/` (see "Post subfolder / permalink gotcha"), and a 
 
 When the user says "update and push new post", the workflow is:
 
-1. `git status` — find the new untracked file under `content/posts/`
+1. `git -c core.fileMode=false -c core.quotepath=false status --short` — find the new untracked file under `content/posts/`. Several may be untracked: skip any whose body is empty, a bare link, or just `Content` (unfinished template copies such as `Template 1.md`), and publish the one with a finished body. `draft: true` alone doesn't tell them apart, so read them
 2. Read the post — it will have template placeholder values that need filling:
    - `title:` → use the filename (minus `.md`) as the title
    - `slug:` → short English translation with hyphens (the template's placeholder is `english-slug-here` — it never errors, so check it's been replaced)
@@ -85,7 +87,8 @@ When the user says "update and push new post", the workflow is:
 4. `tags:` → read the post and assign 2–4 semantic tags based on its actual content. Reuse existing tags from the vocabulary below whenever one fits; only introduce a new tag when nothing in the list covers the topic. Never use a tag that matches an existing category name (`book`, `exhibition`, `post`, `design`) — Hugo's nav menu does `site.GetPage` on those exact names, and a same-named tag term makes it ambiguous and breaks the build (this happened once — see "Tag vocabulary" below).
 5. Move the file into the subfolder matching its `categories:` value if it's not already there — `content/posts/books/`, `content/posts/design/`, or `content/posts/exhibitions/` (create the subfolder if it doesn't exist yet). Posts with category `Post` stay at the `content/posts/` root. Moving between subfolders never changes the live URL — see "Post subfolder / permalink gotcha" below.
 6. Stage the post file and its cover image (`git add <post> static/images/<cover>`)
-7. Run `hugo --minify` and confirm it's clean, then commit and push
+7. Run `hugo --minify` and confirm it's clean, then commit (`Add post: <title>`; later changes use `Edit post: <title> — <what changed>`) and push
+8. Wait for the deploy (`gh run watch <id> --exit-status`), then confirm the live post URL and cover image both return 200
 
 ## Tag vocabulary
 
@@ -151,5 +154,5 @@ Both templates are overridden in `layouts/partials/templates/` using `strings.Tr
 
 - **Theme config**: `hugo.toml` — PaperMod params, menu, outputs
 - **Styling**: `assets/css/extended/custom.css` — Inter font, light/dark CSS variables, card grid layout, post page layout
-- **Home page**: assembled in `layouts/_default/list.html`. Page 1 runs `home_info.html` (hero banner, Facebook and RSS buttons), then `featured-posts.html` (the 4 newest posts), then `books-carousel.html` (the 12 newest Book posts), then "WHAT'S NEW" (the remaining posts, skipping the 4 featured)
+- **Home page**: assembled in `layouts/_default/list.html`. Page 1 runs `home_info.html` (hero banner; Facebook, X and RSS buttons, with their URLs hardcoded in the partial), then `featured-posts.html` (the 4 newest posts), then `books-carousel.html` (the 12 newest Book posts), then "WHAT'S NEW" (the remaining posts, skipping the 4 featured)
 - **Cover images**: `layouts/partials/cover.html` — responsive srcset logic with fallback for external URLs
