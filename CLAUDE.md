@@ -148,7 +148,9 @@ Exception: some paths bypass Hugo's URL processing and hardcode `/the-sloth/`: t
 
 PaperMod's default `opengraph.html` and `twitter_cards.html` use `absURL` directly on the cover image path. When the path starts with `/` (e.g. `/images/foo.jpg`), Hugo's `absURL` drops the subdirectory, producing `https://dennytsai-arch.github.io/images/foo.jpg` instead of the correct `…/the-sloth/images/foo.jpg`. This breaks link preview thumbnails in messaging apps and social media.
 
-Both templates are overridden in `layouts/partials/templates/` using `strings.TrimLeft "/" | absURL` instead of bare `absURL`. Do not revert this. If PaperMod is ever updated and the upstream templates change, re-apply this fix to the local overrides.
+Both templates are overridden in `layouts/partials/templates/` using `strings.TrimLeft "/" | absURL` instead of bare `absURL`. Do not revert this.
+
+`opengraph.html` also emits `og:image:width` / `og:image:height`, read at build time with `images.Config` from `static/<cover.image>` (jpg/jpeg/png/gif/webp only; external URLs and `.avif` covers get no dimensions). Without them Facebook fetches the image asynchronously and the first share of a new post shows no cover. For a post shared before this fix, use the Sharing Debugger's "Scrape Again". If PaperMod is ever updated and the upstream templates change, re-apply this fix to the local overrides.
 
 ## Customisation points
 
