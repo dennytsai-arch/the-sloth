@@ -9,7 +9,7 @@ tags:
   - design-practice
   - culture
 categories:
-  - Post
+  - Design
 cover:
   image: /images/basel-city-brand.jpg
   alt: 巴塞爾全新城市識別「Basel」白色字標，背景為在河中游泳的人
