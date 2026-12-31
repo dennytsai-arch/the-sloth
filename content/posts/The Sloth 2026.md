@@ -10,6 +10,10 @@ tags:
   - culture
 categories:
   - Post
+cover:
+  image: /images/the-sloth-2026.jpg
+  alt: 黃昏的街口，路燈與紅綠燈亮起，天空由深藍漸層到山丘上的餘暉
+  hiddenInList: false
 ---
 2026 年常被稱為 AI 代理（AI Agent）的一年，做出東西的速度變得很快，需要它的人並沒有顯著速度增加，代表著每個人都在做自己的小玩具。
 
